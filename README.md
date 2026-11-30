@@ -1,5 +1,7 @@
 # Benchwork
 
+[Open the workshop on Vercel](https://workshop-waitlist-eta.vercel.app/)
+
 Benchwork is a public demo of a three-seat workshop. Open the page and reserve a seat. Once all three seats are taken, the next visitor joins the waitlist. Cancel a confirmed reservation and the first person waiting gets the seat.
 
 The workshop is fictional. An HTTP-only cookie identifies the browser that signed up. You can cancel from that browser. Seats and waitlist entries expire 30 minutes after signup, so abandoned reservations free themselves. There are no names, email addresses, or accounts.
