@@ -1,4 +1,5 @@
 import { createHash, randomBytes } from "node:crypto";
+import path from "node:path";
 import { NextRequest, NextResponse } from "next/server";
 import { Pool } from "pg";
 
@@ -13,8 +14,13 @@ let pool: Pool | undefined;
 function database() {
   if (!pool) {
     if (!process.env.DATABASE_URL) throw new Error("Database configuration missing");
+    const url = new URL(process.env.DATABASE_URL);
+    if (url.hostname.endsWith(".pooler.supabase.com") && !url.searchParams.has("sslrootcert")) {
+      url.searchParams.set("sslmode", "verify-full");
+      url.searchParams.set("sslrootcert", path.join(process.cwd(), "db", "supabase-prod-ca.crt"));
+    }
     pool = new Pool({
-      connectionString: process.env.DATABASE_URL,
+      connectionString: url.toString(),
       max: 2,
       connectionTimeoutMillis: 5000,
       idleTimeoutMillis: 15000,
